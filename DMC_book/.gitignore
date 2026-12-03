@@ -1,0 +1,11 @@
+# Everything book_* makes goes in build/ (the PDF version is also copied to
+# ../DMC_book.pdf, which is tracked: the website links to it).
+build/
+*.aux
+*.log
+*.toc
+*.out
+
+# PowerPoint copies made by book_week1 (remade from the decks); the PDFs
+# saved from them, and the merged PDF, are kept.
+pieces/*_book.pptx

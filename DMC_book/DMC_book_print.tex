@@ -1,0 +1,16 @@
+% Print version of the book, for Amazon KDP: no covers (KDP prints them from
+% the cover file), and an even number of pages. Build with book_print (see
+% make_book.sh), which runs pdflatex on this file from the DMC_book folder.
+\documentclass[11pt,twoside,openany]{memoir}
+
+% Switches for the few places the versions differ (as in the 2022 book).
+\newcommand\onlyInPdf[1]{}
+\newcommand\onlyInPrint[1]{#1}
+\newcommand\notInPdf[1]{#1}
+\newcommand\notInPrint[1]{}
+
+\input{book_style}
+
+\begin{document}
+\input{DMC_book_body}
+\end{document}

@@ -1,0 +1,120 @@
+% DMC_book_body.tex: what is in the book, in order. This file is the source
+% of truth for the book's contents: edit it directly.
+%
+% Paths are relative to this folder (DMC_book/), without ".pdf". Titles are
+% LaTeX: \emph{...} for italics, \& for &, ``...'' for double quotes. The
+% commands are described at the top of book_style.tex. In short:
+%   \bookpart[Running head]{Contents title}
+%   \bookpiece[options]{tag}{path}{Title}    tag: core, optional,
+%                                            referenced or extra
+%   \bookslides{path}{Title}                 a class presentation
+% Options for \bookpiece: recto (start on a right-hand page), fit (shrink to
+% the margins, as for slides), head={Shorter running head}.
+%
+% First written from bookFiles in the old make_book.sh, with the titles
+% from each file's YAML header (or its " :: " title) as of 2026-12-01.
+
+\bookfrontcover                              % PDF version only
+
+\bookfrontmatter
+\input{front/title}
+\input{front/copyright}
+\booktableofcontents
+\bookfront{book_preface}{Preface}
+\bookfront{book_intro}{Introduction}
+\bookfront{pages_and_pieces}{Pages and Pieces in This Book}
+\bookfront{book_acknowledgements}{Acknowledgements}
+
+\bookmainmatter
+
+%----------------------------------------------------------------------------
+\bookpart{Front Matter}
+\bookpiece{core}{../DMC_welcome}{Course Welcome Letter}
+\bookpiece{core}{../DMC_syllabus}{Syllabus}
+\bookpiece[recto]{core}{../DMC_preface}{Course Preface}
+\bookpiece{extra}{../mind_control_extras/DMC_Chronology}
+  {Defiance to Mind Control: From the Crystal Palace to Tilly}
+\bookpiece{extra}{../mind_control_extras/TheTriadChapter1}{The Saga of the Triad}
+\bookpiece{extra}{../mind_control_extras/DMC_protagonists_react_to_manifesto}
+  {DMC Protagonist React to Manifesto}
+\bookpiece{extra}{../mind_control_extras/UndergroundBarbie}{Underground Barbie}
+\bookpiece{referenced}{../materials/DMC_references_and_info_for_course_overall}
+  {DMC References and Info for Course Overall}
+
+%----------------------------------------------------------------------------
+\bookpart[Week 1]{Week 1: \emph{Notes from Underground}, Human Outlier Analysis}
+\bookpiece{core}{../DMC_week1}{DMC course: Week 1}
+\bookslides[site={../mind_control_1/DMC_Week1_NotesFromUnderground_merge}]{pieces/DMC_Week1_NotesFromUnderground_merge}{DMC Week 1 Presentation}
+
+\bookpiece{core}{../DMC_notes_on_notes}{Notes on \emph{Notes from the Underground}}
+\bookpiece{extra}{../DMC_notes_on_1984}{Notes on \emph{1984}: Power \& Truth}
+\bookpiece{extra}{../mind_control_1/DMC_cartoons}{Course Summary Cartoons}
+\bookpiece{extra}{../mind_control_1/not_the_keys_of_a_piano_dialog}
+  {Not the Keys of a Piano}
+\bookpiece{extra}{../mind_control_extras/DMC_notesfrumunderground_context}
+  {Context of Dostoevsky's \emph{Notes from the Underground}}
+\bookpiece{referenced}
+  {../materials/notes_from_underground/notes_from_underground_references_and_info}
+  {\emph{Notes from Underground} References and Info}
+
+%----------------------------------------------------------------------------
+\bookpart[Week 2]{Week 2: \emph{1984}, Disciplinary Surveillance, Narrative Analysis}
+\bookpiece{core}{../DMC_week2}{DMC course: Week 2}
+\bookslides{../mind_control_2/Class2_Outlier_to_1984_md}{DMC Week 2 Presentation}
+\bookpiece{extra}{../mind_control_extras/Foucault_timeline}
+  {Timeline of Some Work of Michel Foucault}
+\bookpiece{referenced}{../materials/DMC_bruner_narrative_theory}
+  {Bruner's Narrative Theory for Defiance Course}
+\bookpiece{optional}{../materials/1984/1984_references_and_info}
+  {\emph{1984} References and Info}
+
+%----------------------------------------------------------------------------
+\bookpart[Week 3]{Week 3: \emph{The Matrix}, Analysis of Societal Control}
+\bookpiece{core}{../DMC_week3}{DMC course: Week 3}
+\bookslides{../mind_control_3/week3_presentation}{DMC Week 3 Presentation}
+\bookpiece{core}{../mind_control_3/the_matrix_and_the_philosophers}
+  {The Comfortable Prison}
+\bookpiece{optional}{../mind_control_3/the_matrix_and_the_rest_of_us}
+  {No One Is Coming}
+\bookpiece{optional}{../mind_control_3/simulation_rogan_musk}
+  {Base Reality Is Probably Boring}
+\bookpiece{referenced}{../mind_control_3/underground_man_responds_to_musk}
+  {Dostoevsky's Underground Man Responds to Elon Musk}
+\bookpiece{extra}{../mind_control_extras/TwoKindsOfControl}{Two Kinds of Control}
+\bookpiece{referenced}{../materials/thematrix/thematrix_references_and_info}
+  {\emph{The Matrix} References and Info}
+
+%----------------------------------------------------------------------------
+\bookpart[Week 4]{Week 4: ``The Perfect Match'', False Needs, Surveillance Capitalism}
+\bookpiece{core}{../DMC_week4}{DMC course: Week 4}
+\bookslides{../mind_control_4/week4_presentation}{DMC Week 4 Presentation}
+\bookpiece{extra}{../mind_control_4/PerfectMatch_SummaryWithConcepts}
+  {``The Perfect Match'': Summary with Concepts}
+\bookpiece{extra}{../mind_control_4/transition_to_perfectmatch}
+  {Transitioning from \emph{The Matrix} to ``The Perfect Match''}
+\bookpiece[head={Tilly Helps Prepare for Week 4}]{core}
+  {../mind_control_4/TillyHelpsScottPrepareForWeek4}
+  {Tilly Helps Prepare a Defiance to Mind Control Class on ``The Perfect Match''}
+\bookpiece{extra}{../mind_control_4/digital_technologies_market_cap_2021212_to_20261122}
+  {Digital Technologies Market Cap, 2021212 to 20261122}
+\bookpiece{optional}{../materials/perfect_match/perfect_match_references_and_info}
+  {``The Perfect Match'' References and Info}
+
+%----------------------------------------------------------------------------
+\bookpart[Week 5]{Week 5: Wrap-up}
+\bookpiece{core}{../DMC_week5}{DMC course: Week 5}
+\bookslides{../mind_control_5/week5_presentation}{DMC Week 5 Presentation}
+\bookpiece[head={Responses to Questions}]{core}
+  {../mind_control_extras/DMC_question_responses_by_characters_and_students}
+  {Responses to Questions by Story Characters and Fictional Students}
+\bookpiece{extra}{../mind_control_extras/PanelOfTheDefiant}{The Panel of the Defiant}
+\bookpiece{extra}{../mind_control_4/Claude_compact_notes_midDraft8}
+  {Claude's Compact Notes on the DMC Course}
+\bookpiece{extra}{../mind_control_5/Big_Babies_Having_Tantrums}{Big Babies Having Tantrums}
+\bookpiece{extra}{../mind_control_5/notes_from_a_spare_room}{Notes from a Spare Room}
+\bookpiece{referenced}{../materials/wrapup/wrapup_references_and_info}
+  {Wrap-up References and Info}
+
+%----------------------------------------------------------------------------
+\booklinksappendix
+\bookend

@@ -1,0 +1,347 @@
+% book_style.tex: the look of the whole book, and the commands used in
+% DMC_book_body.tex. Read in by DMC_book_pdf.tex and DMC_book_print.tex
+% (after they define \onlyInPdf, \onlyInPrint, \notInPdf, \notInPrint).
+%
+% Commands for DMC_book_body.tex (details with each definition below):
+%   \bookfrontcover \bookbackcover    covers (PDF version)
+%   \bookfrontmatter \bookmainmatter  start the front matter / main text
+%   \booktableofcontents              the contents
+%   \bookfront{name}{Title}           your own text: front/name.tex, or
+%                                     front/name.md converted by book_front
+%   \bookpart[Short]{Title}           a part (week): contents entry, and the
+%                                     short title in left-hand running heads
+%   \bookpiece[opts]{tag}{file}{Title}  a course PDF; tag is core, optional,
+%                                     referenced or extra; options recto,
+%                                     fit, head={...}, site={...}
+%   \bookslides[opts]{file}{Title}    a presentation (shrunk to the margins)
+%   \booklinksappendix                the web links appendix
+%   \bookevenpages                    end on an even page count (print)
+%   \bookrecto                        go on to a right-hand page
+%   \bookcounttable                   the Pages and Pieces table
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page layout: 8.5 x 11 in, two-sided. The inside (spine) margin is wider,
+% for the binding; KDP's minimum is 0.5 in for 151-300 pages, 0.625 in for
+% 301-500, 0.75 in for 501-700.
+\setstocksize{11in}{8.5in}
+\settrimmedsize{\stockheight}{\stockwidth}{*}
+\settrims{0pt}{0pt}
+\setlrmarginsandblock{1in}{0.75in}{*}   % inside (spine), outside
+\setulmarginsandblock{1in}{0.9in}{*}    % top, bottom
+\setheadfoot{14pt}{24pt}
+\setheaderspaces{*}{0.3in}{*}           % running head about 0.5 in from the top
+\checkandfixthelayout
+
+% Slides (\bookslides, or \bookpiece[fit]) fill the page edge to edge, so
+% they are shrunk to this width and moved this far toward the outer edge:
+% 8.5 in - 0.75 in (inside) - 0.375 in (outside) = 7.375 in, and
+% (0.75 - 0.375) / 2 = 0.1875 in. pdfpages mirrors the shift on left pages.
+\newlength\bookfitwidth   \setlength\bookfitwidth{7.375in}
+\newlength\bookfitoffset  \setlength\bookfitoffset{0.1875in}
+
+% The book's copies of the course documents (build/pieces/, made by
+% book_pieces) have the book's text width centered on the page (0.875 in
+% margins); each page is moved this far toward the outer edge, so the
+% spine-side margin is 1 in and the outer one 0.75 in.
+\newlength\bookshift      \setlength\bookshift{0.125in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Fonts and packages
+\IfFileExists{tgpagella.sty}{\usepackage[T1]{fontenc}\usepackage{tgpagella}}{}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{calc}
+\usepackage{pdfpages}
+\usepackage{array,longtable}            % links appendix, pandoc tables
+\usepackage{xurl}                       % long web addresses break anywhere
+\usepackage{zref-abspage,zref-lastpage,zref-user}  % page counts
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{open,openlevel=1}
+
+\definecolor{coverbrown}{HTML}{5A3E1B}
+
+% Images in the front-matter texts: paths relative to front/ or the site root
+\graphicspath{{front/}{../}}
+
+% What pandoc's LaTeX needs, for the front-matter texts converted from
+% markdown (book_front)
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\newsavebox\pandoc@box
+\providecommand*\pandocbounded[1]{\sbox\pandoc@box{#1}%
+  \ifdim\wd\pandoc@box>\linewidth\resizebox{\linewidth}{!}{\usebox\pandoc@box}%
+  \else\usebox\pandoc@box\fi}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setsecnumdepth{none}                   % no section numbers
+\settocdepth{section}                   % contents: parts and pieces
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Running heads: the part's short title (e.g. "Week 1") on left-hand pages,
+% the piece's title on right-hand pages. The page number at the bottom
+% center (the book's copies of the course pieces have none of their own).
+\newcommand\bookparthead{}
+\newcommand\bookpiecehead{}
+\makepagestyle{dmc}
+\makeevenhead{dmc}{}{\small\itshape\bookparthead}{}
+\makeoddhead{dmc}{}{\small\itshape\bookpiecehead}{}
+\makeevenfoot{dmc}{}{\small\thepage}{}
+\makeoddfoot{dmc}{}{\small\thepage}{}
+\aliaspagestyle{chapter}{dmc}           % first pages of chapters too
+\aliaspagestyle{cleared}{empty}         % pages memoir leaves blank
+\pagestyle{dmc}
+
+% Chapter headings (front matter, contents, appendix)
+\makechapterstyle{dmc}{%
+  \renewcommand\chapterheadstart{\vspace*{0.3in}}%
+  \renewcommand\printchaptertitle[1]{\raggedright\huge\bfseries\color{coverbrown}##1}%
+  \renewcommand\afterchaptertitle{\par\nobreak\vskip 6pt%
+    {\color{coverbrown}\rule{\linewidth}{0.8pt}}\par\nobreak\vskip 0.3in}}
+\chapterstyle{dmc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \bookrecto: go on to a right-hand page, leaving a blank, unnumbered page
+% if needed. Each blank is counted (for the Pages and Pieces table) and
+% marked (for the scripts).
+\newcounter{bookblank}
+\newcommand\bookrecto{\clearpage\ifodd\value{page}\else
+  \hbox{}\thispagestyle{empty}\stepcounter{bookblank}%
+  \phantomsection\hypertarget{book-blank-\arabic{bookblank}}{}\newpage\fi}
+
+% \bookevenpages: end with an even number of pages (KDP rounds an odd page
+% count up). Page 1 is a right-hand page, so this is the same test.
+\newcommand\bookevenpages{\bookrecto}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Tags: a small gray label after the title in the contents, and the key
+% above the contents entries.
+\DeclareRobustCommand\booktag[1]{\enspace{\color{gray}\footnotesize\itshape #1}}
+\newcommand\booktagkey{%
+  \noindent{\small\itshape Unmarked items were assigned or are part of the
+  course itself. Others are marked \textcolor{gray}{optional},
+  \textcolor{gray}{referenced} (listed with the course references or
+  brought up in class), or \textcolor{gray}{extra} (on the course website
+  only).}\par\medskip}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+
+% Values the scripts and the Pages and Pieces table read: each piece is
+% listed in <jobname>.pieces (for the link copier), and the counts are
+% written to the .aux file (for the table, on LaTeX's next pass) and to
+% <jobname>.counts (for book_counts in the terminal).
+\newwrite\bk@list
+\AtBeginDocument{\immediate\openout\bk@list=\jobname.pieces}
+\def\bk@cats{presentation,core,optional,referenced,extra}
+\@for\bk@c:=\bk@cats\do{%
+  \newcounter{bkpages@\bk@c}\newcounter{bkpieces@\bk@c}%
+  \expandafter\def\csname bk@tl@\bk@c\endcsname{}}
+\def\bk@tl@optional{\booktag{optional}}
+\def\bk@tl@referenced{\booktag{referenced}}
+\def\bk@tl@extra{\booktag{extra}}
+\newcounter{bookfronts}
+\newcounter{bookpiece}
+\def\bk@cur@inside{0}\def\bk@cur@start{0}\def\bk@cur@appstart{0}
+\def\bk@cur@append{0}\def\bk@cur@back{0}\def\bk@frontblanksnow{0}
+
+% the page being built, counting every page of the PDF from 1
+\def\bk@here{\the\numexpr\value{abspage}+1\relax}
+
+% \bookfrontcover, \bookbackcover: the cover panels made by book_cover
+% (build/front_cover.pdf, build/back_cover.pdf), in the PDF version only.
+% The front cover is
+% followed by a blank inside-cover page, so the title page is a right-hand
+% page.
+\newcommand\bookfrontcover{\onlyInPdf{\bk@frontcover}}
+\newcommand\bk@frontcover{\IfFileExists{build/front_cover.pdf}{%
+    \pagenumbering{Alph}% cover pages "A", "B": no clash with page 1 later
+    \includepdf[pagecommand={\thispagestyle{empty}}]{build/front_cover.pdf}%
+    \hbox{}\thispagestyle{empty}\phantomsection\hypertarget{book-inside-cover}{}%
+    \zlabel{book-inside-cover}\xdef\bk@cur@inside{\bk@here}\newpage}%
+  {\typeout{*** No build/front_cover.pdf yet: run book_cover first ***}}}
+\newcommand\bookbackcover{\IfFileExists{build/back_cover.pdf}{%
+    \includepdf[pagecommand={\thispagestyle{empty}\phantomsection
+      \hypertarget{book-back-cover}{}\zlabel{book-back-cover}%
+      \xdef\bk@cur@back{\bk@here}}]{build/back_cover.pdf}}%
+  {\typeout{*** No build/back_cover.pdf yet: run book_cover first ***}}}
+
+% \bookfrontmatter, \bookmainmatter: roman page numbers for the front
+% matter; the main text starts at page 1 on a right-hand page.
+\newif\ifbk@first
+\newcommand\bookfrontmatter{\frontmatter\pagestyle{dmc}%
+  \addtocontents{toc}{\protect\booktagkey}}
+\newcommand\bookmainmatter{\bookrecto
+  \xdef\bk@frontblanksnow{\arabic{bookblank}}%
+  \mainmatter\pagestyle{dmc}\global\bk@firsttrue}
+
+% \booktableofcontents: the contents, on a right-hand page
+\newcommand\booktableofcontents{\bookrecto
+  \gdef\bookparthead{Contents}\gdef\bookpiecehead{Contents}%
+  \tableofcontents*}
+
+% \bookfront{name}{Title}: one of your own texts in the front matter, on a
+% right-hand page: front/name.tex if you wrote it in LaTeX, otherwise
+% build/front/name.tex, made from front/name.md by book_front.
+\newcommand\bookfront[2]{\bookrecto
+  \gdef\bookparthead{#2}\gdef\bookpiecehead{#2}%
+  \stepcounter{bookfronts}%
+  \chapter*{#2}\phantomsection\addcontentsline{toc}{chapter}{#2}%
+  \IfFileExists{front/#1.tex}{\input{front/#1}}{%
+    \IfFileExists{build/front/#1.tex}{\input{build/front/#1}}{%
+      \textit{(Missing: \detokenize{front/#1.md} or \detokenize{front/#1.tex}.)}%
+      \typeout{*** Missing front/#1: run book_front ***}}}}
+
+% \bookpart[Short]{Title}: starts a part on a right-hand page. Its contents
+% entry is written from the first page of its first piece; Short (or the
+% Title) goes in the left-hand running heads.
+\def\bk@pendingtoc{}
+\newcommand\bookpart[2][]{\bookrecto
+  \if\relax\detokenize{#1}\relax\gdef\bookparthead{#2}\else\gdef\bookparthead{#1}\fi
+  \gdef\bk@pendingtoc{\addcontentsline{toc}{chapter}{#2}}}
+
+% \bookpiece[options]{tag}{file}{Title}: a course PDF (file without .pdf,
+% relative to DMC_book/). For a file on the course site (../path), the
+% book's own copy build/pieces/path.pdf is used when there is one (see
+% book_pieces); links to the site file go to it, as with site=. A copy the
+% size of the book's pages is moved toward the outer edge (\bookshift);
+% other copies (slides) are shrunk to the margins. Options: recto (start on a right-hand page),
+% fit (shrink to the margins, like slides), head={...} (a shorter running
+% head than the Title), site={path} (the course-site file this piece stands
+% for, when the book uses its own copy, e.g. from pieces/: links to the site
+% file then go to this piece; path relative to DMC_book/, without .pdf).
+\newif\ifbk@recto \newif\ifbk@fit \newif\ifbk@firstpage \newif\ifbk@shift
+\newif\ifbk@dd
+\def\bk@ddtest#1#2#3#4\@nil{\def\bk@rest{#4}%
+  \bk@ddfalse\ifx.#1\ifx.#2\ifx/#3\bk@ddtrue\fi\fi\fi}
+\def\bk@site{}
+\define@key{bookpiece}{recto}[true]{\csname bk@recto#1\endcsname}
+\define@key{bookpiece}{fit}[true]{\csname bk@fit#1\endcsname}
+\define@key{bookpiece}{head}{\def\bk@head{#1}}
+\define@key{bookpiece}{site}{\def\bk@site{#1.pdf}}
+\newcommand\bookpiece[4][]{%
+  \bk@rectofalse\bk@fitfalse\bk@shiftfalse\def\bk@head{#4}\def\bk@site{}%
+  \setkeys{bookpiece}{#1}%
+  \def\bk@file{#3}%
+  \bk@ddtest#3\@nil
+  \ifbk@dd\IfFileExists{build/pieces/\bk@rest.pdf}{%
+    \edef\bk@file{build/pieces/\bk@rest}%
+    \ifx\bk@site\@empty\def\bk@site{#3.pdf}\fi
+    \sbox0{\includegraphics[page=1]{\bk@file.pdf}}%
+    \ifdim\wd0>8.45in\relax\ifdim\wd0<8.55in\relax\bk@shifttrue\bk@fitfalse\fi\fi}{}\fi
+  \ifbk@recto\bookrecto\fi
+  \stepcounter{bookpiece}%
+  \stepcounter{bkpieces@#2}%
+  \def\bk@cat{#2}\def\bk@title{#4}%
+  \xdef\bookpiecehead{\unexpanded\expandafter{\bk@head}}%
+  \immediate\write\bk@list{\arabic{bookpiece}|#2|%
+    \ifbk@fit 1\else\ifbk@shift 2\else 0\fi\fi|\bk@file.pdf|\bk@site}%
+  \edef\bk@opts{pages=-,pagecommand={\noexpand\bk@pagecmd}%
+    \ifbk@fit,width=\the\bookfitwidth,offset=\the\bookfitoffset\space 0pt\fi
+    \ifbk@shift,offset=\the\bookshift\space 0pt\fi}%
+  \global\bk@firstpagetrue
+  \expandafter\includepdf\expandafter[\bk@opts]{\bk@file.pdf}}
+\newcommand\bookslides[3][]{\bookpiece[fit,#1]{presentation}{#2}{#3}}
+
+% run on every included page: page style, page count, and on a piece's
+% first page its marks and contents entries
+\def\bk@pagecmd{\thispagestyle{dmc}\stepcounter{bkpages@\bk@cat}%
+  \ifbk@firstpage\global\bk@firstpagefalse
+    \phantomsection\hypertarget{book-piece-\arabic{bookpiece}}{}%
+    \ifbk@first\global\bk@firstfalse
+      \hypertarget{book-content-start}{}\zlabel{book-content-start}%
+      \xdef\bk@cur@start{\bk@here}\fi
+    \bk@pendingtoc\gdef\bk@pendingtoc{}%
+    \addcontentsline{toc}{section}{\texorpdfstring
+      {\bk@title\csname bk@tl@\bk@cat\endcsname}{\bk@title}}%
+  \fi}
+
+% \booklinksappendix: the web links appendix, written by book_links_appendix
+% to build/<jobname>_links.tex, on a right-hand page. Print version only: in
+% the PDF version the links can be clicked where they are, and some viewers
+% (Preview) open only part of an address that wraps onto a second line.
+\newcommand\booklinksappendix{\onlyInPrint{\bk@linksappendix}}
+\newcommand\bk@linksappendix{\IfFileExists{build/\jobname_links.tex}{%
+    \bookrecto\gdef\bookparthead{Appendix}\gdef\bookpiecehead{Web Links}%
+    \chapter*{Appendix: Web Links}%
+    \phantomsection\hypertarget{book-links-appendix}{}\zlabel{book-links-appendix}%
+    \xdef\bk@cur@appstart{\bk@here}%
+    \addcontentsline{toc}{chapter}{Appendix: Web Links}%
+    {\small For readers of a printed copy: the web links in this book, by the
+    page they are on. Links from one piece of the book to another are not
+    listed.\par}\medskip
+    \input{build/\jobname_links.tex}%
+    \zlabel{book-links-appendix-end}\xdef\bk@cur@append{\bk@here}}{}}
+
+% At the end: write the counts for the next pass (.aux) and for the
+% terminal (.counts)
+\newwrite\bk@counts
+\AtEndDocument{\clearpage
+  \immediate\write\@auxout{\gdef\string\bk@aux@blanks{\arabic{bookblank}}}%
+  \immediate\write\@auxout{\gdef\string\bk@aux@frontblanks{\bk@frontblanksnow}}%
+  \immediate\write\@auxout{\gdef\string\bk@aux@fronts{\arabic{bookfronts}}}%
+  \@for\bk@c:=\bk@cats\do{%
+    \immediate\write\@auxout{\gdef\string\bk@aux@pages@\bk@c{\arabic{bkpages@\bk@c}}}%
+    \immediate\write\@auxout{\gdef\string\bk@aux@pieces@\bk@c{\arabic{bkpieces@\bk@c}}}}%
+  \immediate\openout\bk@counts=\jobname.counts
+  \immediate\write\bk@counts{total=\the\value{abspage}}%
+  \immediate\write\bk@counts{inside=\bk@cur@inside}%
+  \immediate\write\bk@counts{start=\bk@cur@start}%
+  \immediate\write\bk@counts{appstart=\bk@cur@appstart}%
+  \immediate\write\bk@counts{append=\bk@cur@append}%
+  \immediate\write\bk@counts{back=\bk@cur@back}%
+  \immediate\write\bk@counts{blanks=\arabic{bookblank}}%
+  \immediate\write\bk@counts{frontblanks=\bk@frontblanksnow}%
+  \immediate\write\bk@counts{fronts=\arabic{bookfronts}}%
+  \@for\bk@c:=\bk@cats\do{%
+    \immediate\write\bk@counts{pages_\bk@c=\arabic{bkpages@\bk@c}}%
+    \immediate\write\bk@counts{pieces_\bk@c=\arabic{bkpieces@\bk@c}}}%
+  \immediate\closeout\bk@counts
+  \immediate\closeout\bk@list}
+
+% \bookcounttable: the Pages and Pieces table. Its numbers come from the
+% previous LaTeX pass, like the page numbers in the contents.
+\def\bk@abs#1{\zref@extractdefault{#1}{abspage}{0}}
+\def\bk@val#1{\ifcsname bk@aux@#1\endcsname\csname bk@aux@#1\endcsname\else 0\fi}
+\def\bk@hasappendix{\ifnum\bk@abs{book-links-appendix}>0 }
+\newcommand\bookcounttable{%
+  \begin{center}
+  \begin{tabular}{rrl}
+  \textbf{Pages} & \textbf{Pieces} & \\ \hline
+  \onlyInPdf{\the\numexpr\bk@abs{book-inside-cover}
+      +\ifnum\bk@abs{book-back-cover}>0 1\else 0\fi\relax
+    & \the\numexpr\ifnum\bk@abs{book-inside-cover}>0 1\else 0\fi
+      +\ifnum\bk@abs{book-back-cover}>0 1\else 0\fi\relax
+    & Covers (in the PDF version only)\\}
+  \the\numexpr\bk@abs{book-content-start}-\bk@abs{book-inside-cover}-1
+      -\bk@val{frontblanks}\relax
+    & \the\numexpr 3+\bk@val{fronts}\relax
+    & Front matter: title page through acknowledgements\\
+  \bk@val{pages@presentation} & \bk@val{pieces@presentation} & Class presentations\\
+  \bk@val{pages@core} & \bk@val{pieces@core}
+    & Core: assigned readings and other course pages\\
+  \bk@val{pages@optional} & \bk@val{pieces@optional} & Optional\\
+  \bk@val{pages@referenced} & \bk@val{pieces@referenced} & Referenced\\
+  \bk@val{pages@extra} & \bk@val{pieces@extra} & Extra\\
+  \onlyInPrint{\bk@hasappendix\the\numexpr\bk@abs{book-links-appendix-end}
+      -\bk@abs{book-links-appendix}+1\relax\else 0\fi
+    & \bk@hasappendix 1\else 0\fi & Links appendix (in the print version only)\\}
+  \bk@val{blanks} & & Blank pages, for right-hand starts and an even page count\\
+  \hline
+  \bk@abs{LastPage}
+    & \the\numexpr 3+\bk@val{fronts}+\bk@val{pieces@presentation}
+      +\bk@val{pieces@core}+\bk@val{pieces@optional}+\bk@val{pieces@referenced}
+      +\bk@val{pieces@extra}+\bk@hasappendix 1\else 0\fi
+      \onlyInPdf{+\ifnum\bk@abs{book-inside-cover}>0 1\else 0\fi
+        +\ifnum\bk@abs{book-back-cover}>0 1\else 0\fi}\relax
+    & Total\\
+  \end{tabular}
+  \end{center}}
+
+\makeatother
+
+% \bookend: the last thing in the body. Print: an even number of pages.
+% PDF: the back cover.
+\newcommand\bookend{\onlyInPrint{\bookevenpages}\onlyInPdf{\clearpage\bookbackcover}}

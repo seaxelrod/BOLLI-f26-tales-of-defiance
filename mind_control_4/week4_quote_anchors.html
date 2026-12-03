@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Scott, assisted by Claude Anthropicson" />
+  <title>Quote Anchors in The Perfect Match Highlighted Copy</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../styles.css?v=2611221251" />
+  <script src="../nav-sync.js?v=2611221251"></script>
+  
+  <!--
+    The Better Approach: Target External Links Automatically
+     Instead of a global rule that overrides your iframe, you can drop a tiny JavaScript snippet into your Pandoc header or template.
+     This script scans your page on load and applies target="_blank" rel="noopener" only to links that point outside your site:
+  -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a').forEach(link => {
+        // If the link goes to an external website (has a different hostname)
+        if (link.hostname && link.hostname !== window.location.hostname) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener');
+        }
+      });
+    });
+  </script>
+
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Quote Anchors in The Perfect Match Highlighted
+Copy</h1>
+<p class="subtitle">Each anchor wraps the words it points to</p>
+<p class="author">Scott, assisted by Claude Anthropicson</p>
+<p class="date">Nov 22, 2026</p>
+</header>
+<p>Each anchor in <code>ThePerfectMatch_Highlighted.md</code> is a span
+around the passage it marks, with the text inside it highlighted purple,
+e.g. <code>[&lt;PURPLE&gt;Do you even know what you really want any more?”&lt;/PURPLE&gt;]{#pm-what-you-want}</code>.
+Purple is a permanent highlight (in both HTML and PDF); in addition, a
+style block at the top of the story draws a purple box around the
+passage when a link brings you there.</p>
+<p>To add an anchor:</p>
+<ol type="1">
+<li>Wrap the words in <code>[...]{#pm-name}</code>. Keep the span
+entirely inside or outside any
+<code>&lt;YELLOW&gt;</code>/<code>&lt;ORANGE&gt;</code>/<code>&lt;GREEN&gt;</code>
+tags, never across one tag’s boundary.</li>
+<li>Inside the span, put <code>&lt;PURPLE&gt;...&lt;/PURPLE&gt;</code>
+innermost, around each stretch of text, so it sits inside any other
+color tag,
+e.g. <code>[&lt;ORANGE&gt;&lt;PURPLE&gt;...&lt;/PURPLE&gt;&lt;/ORANGE&gt;]{#pm-name}</code>.
+Otherwise the inner yellow, orange or green covers the purple. Keep
+spaces outside the PURPLE tags.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Anchor</th>
+<th>Wrapped words (in story order)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pm-il-sospetto</code></td>
+<td>Vivaldi’s violin concerto in C minor, “Il Sospetto.”</td>
+</tr>
+<tr>
+<td><code>pm-smoothie</code></td>
+<td>I suggest you go to this new smoothie place along the way instead—I
+can get you a coupon code.</td>
+</tr>
+<tr>
+<td><code>pm-know-best</code></td>
+<td>“Okay, Tilly. You always know best.”</td>
+</tr>
+<tr>
+<td><code>pm-what-you-want</code></td>
+<td>Do you even know what you really want any more?”</td>
+</tr>
+<tr>
+<td><code>pm-boring-date</code></td>
+<td>There were no surprises, no thrill of finding the truly new.</td>
+</tr>
+<tr>
+<td><code>pm-dessert</code></td>
+<td>he did suddenly have a craving for something sweet and
+delicate.</td>
+</tr>
+<tr>
+<td><code>pm-treated-like-child</code></td>
+<td>I’m being treated like a child.</td>
+</tr>
+<tr>
+<td><code>pm-gaps-in-sharing</code></td>
+<td>Gaps in sharing can cause your profile to be incomplete—</td>
+</tr>
+<tr>
+<td><code>pm-leisure-regimen</code></td>
+<td>regimen for consumption of leisure</td>
+</tr>
+<tr>
+<td><code>pm-paid-pitch</code></td>
+<td>“You mean some advertiser paid Centillion to pitch it at you.”</td>
+</tr>
+<tr>
+<td><code>pm-advertising-match</code></td>
+<td>the perfect product finds the perfect consumer, the perfect girl
+finds the perfect boy</td>
+</tr>
+<tr>
+<td><code>pm-sniffing-wifi</code></td>
+<td>Centillion’s traffic-monitoring cars sniffing all the wireless
+traffic from home networks</td>
+</tr>
+<tr>
+<td><code>pm-segregation</code></td>
+<td>The company tried to serve this need by prioritizing different real
+estate listings to searchers based on their race.</td>
+</tr>
+<tr>
+<td><code>pm-bits-not-him</code></td>
+<td>The bits were his, but not him.</td>
+</tr>
+<tr>
+<td><code>pm-so-what</code></td>
+<td>Sai woke to Miles Davis’s rendition of “So What.”</td>
+</tr>
+<tr>
+<td><code>pm-chill</code></td>
+<td>He felt a chill tingle on his back.</td>
+</tr>
+<tr>
+<td><code>pm-twelve-hours</code></td>
+<td>“There’s a gap of about twelve hours during which I couldn’t acquire
+data about you.</td>
+</tr>
+<tr>
+<td><code>pm-exhilarating</code></td>
+<td>He was on his own. And it was exhilarating.</td>
+</tr>
+<tr>
+<td><code>pm-frogs</code></td>
+<td>You grew up believing you were free, which made it even harder for
+you to see when you weren’t.</td>
+</tr>
+<tr>
+<td><code>pm-types</code></td>
+<td>“But who thinks only in terms of ‘types’ except Tilly?”</td>
+</tr>
+<tr>
+<td><code>pm-champions</code></td>
+<td>“We Are the Champions.”</td>
+</tr>
+<tr>
+<td><code>pm-cant-do-that</code></td>
+<td>“I’m afraid I can’t do that, Sai.”</td>
+</tr>
+<tr>
+<td><code>pm-white-tea</code></td>
+<td>having white tea.</td>
+</tr>
+<tr>
+<td><code>pm-accelerometer</code></td>
+<td>It’s an old technology we developed for catching terrorists and drug
+dealers.</td>
+</tr>
+<tr>
+<td><code>pm-just-like-us</code></td>
+<td>just like they accuse us of doing.</td>
+</tr>
+<tr>
+<td><code>pm-surprised-by-you</code></td>
+<td>I was surprised by you</td>
+</tr>
+<tr>
+<td><code>pm-darkness</code></td>
+<td>“We unveil only the darkness that was already inside people,”</td>
+</tr>
+<tr>
+<td><code>pm-neutral</code></td>
+<td>There’s no such thing as neutrally offering up information.</td>
+</tr>
+<tr>
+<td><code>pm-cyborgs</code></td>
+<td>We are now a race of cyborgs.</td>
+</tr>
+<tr>
+<td><code>pm-machines-think</code></td>
+<td>We made machines to help us think, and now the machines think for
+us.</td>
+</tr>
+<tr>
+<td><code>pm-come-work</code></td>
+<td>“I want you to come and work for Centillion.”</td>
+</tr>
+<tr>
+<td><code>pm-perfect-match</code></td>
+<td>It’s the perfect match. You’ll make her better</td>
+</tr>
+<tr>
+<td><code>pm-worse</code></td>
+<td>as bad as you think Centillion is, any replacement is likely
+worse.</td>
+</tr>
+<tr>
+<td><code>pm-replace-us</code></td>
+<td>“If we fail, who do you think will replace us? ShareAll? A Chinese
+company?”</td>
+</tr>
+<tr>
+<td><code>pm-cant-be-found</code></td>
+<td>On the Net, if it can’t be found by Centillion, it doesn’t
+exist.”</td>
+</tr>
+<tr>
+<td><code>pm-adapt</code></td>
+<td>“In the face of the inevitable, the only choice is to adapt.”</td>
+</tr>
+<tr>
+<td><code>pm-my-way</code></td>
+<td>set the wake-up song to Sinatra’s ‘My Way.’</td>
+</tr>
+<tr>
+<td><code>pm-red-light</code></td>
+<td>But a red light continued to blink, slowly, in the darkness.</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
