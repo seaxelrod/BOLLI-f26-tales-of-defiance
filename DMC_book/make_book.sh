@@ -276,13 +276,19 @@ book_pieces () (
 book_front () (
     cd "$_bk_dir" || exit 1
     mkdir -p build/front
-    local md tex
+    local md tex prefix="$bookSiteRoot/filters/prefix-links.lua"
+    [[ -f $prefix ]] || prefix=
     for md in front/*.md; do
 	[[ -f $md ]] || continue
 	[[ $(basename "$md" | tr 'A-Z' 'a-z') == *readme* ]] && continue   # notes, not text
 	tex="build/front/$(basename "${md%.md}").tex"
-	if [[ $1 == -f ]] || ! _bk_uptodate "$tex" "$md"; then
-	    pandoc -f markdown -t latex --wrap=preserve "$md" -o "$tex" || exit 1
+	if [[ $1 == -f ]] || ! _bk_uptodate "$tex" "$md" "$_bk_dir/make_book.sh" "$prefix"; then
+	    # prefix-links.lua (the website's filter): relative links become
+	    # web addresses on the course site, as in the course PDFs, so LaTeX
+	    # colors them like web links; book_links.py then points those
+	    # whose page is in the book inside the book.
+	    pandoc -f markdown -t latex --wrap=preserve \
+		${prefix:+--lua-filter="$prefix"} "$md" -o "$tex" || exit 1
 	    echo "Wrote DMC_book/$tex"
 	fi
     done

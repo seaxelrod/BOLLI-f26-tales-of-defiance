@@ -1,5 +1,5 @@
 ---
-title: "DMC Protagonist React to Manifesto"
+title: "DMC Protagonists React to Manifesto"
 author: Scott Axelrod with Gemini 3.6 Flash
 ---
 

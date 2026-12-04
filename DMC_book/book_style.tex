@@ -55,7 +55,11 @@
 \usepackage{array,longtable}            % links appendix, pandoc tables
 \usepackage{xurl}                       % long web addresses break anywhere
 \usepackage{zref-abspage,zref-lastpage,zref-user}  % page counts
-\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+% Links in blue, as in the course PDFs (pandoc -V colorlinks=true -V
+% linkcolor=blue -V urlcolor=blue): links inside the book (contents,
+% front matter) and web links alike, in both versions.
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,filecolor=blue,
+  citecolor=blue,pdfencoding=auto]{hyperref}
 \usepackage{bookmark}
 \bookmarksetup{open,openlevel=1}
 
