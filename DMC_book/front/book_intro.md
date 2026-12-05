@@ -290,7 +290,7 @@ Some of what was assigned belongs to others and is not reproduced here:
 
 
 
-### How Links Are Handled
+## How Links Are Handled
 
 In the PDF version of this book, links between pieces go to the right page of
 the book, and links to anything else go to the web.
