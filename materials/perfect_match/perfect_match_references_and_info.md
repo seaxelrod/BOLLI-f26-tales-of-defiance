@@ -87,7 +87,7 @@ title: "The Perfect Match references and info"
       - That's Surveillance Capitalism in one sentence.
 
 
-- ["Digital Technologies Market Cap, 2021212 to 20261122"](../../mind_control_4/digital_technologies_market_cap_2021212_to_20261122.html)
+- ["Digital Technologies Market Cap, 20121212 to 20261122"](../../mind_control_4/digital_technologies_market_cap_20121212_to_20261122.html)
 
 - [DMC Class 4 Presentation, version for handout](../../mind_control_4/week4_presentation_handout.pdf)
    -  [DMC Class 4 Presentation, version for presentation](../../mind_control_4/week4_presentation.pdf)

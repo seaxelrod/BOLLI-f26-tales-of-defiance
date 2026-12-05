@@ -47,7 +47,14 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Fonts and packages
-\IfFileExists{tgpagella.sty}{\usepackage[T1]{fontenc}\usepackage{tgpagella}}{}
+% TeX Gyre Schola (a Century Schoolbook clone): sturdy strokes, so digits
+% stay clear on screen and in print. (TeX Gyre Pagella, a Palatino clone,
+% was used before; its 5 has a hairline curve that looks faint on screen.)
+% Falls back to Pagella, then to LaTeX's default, if a font isn't installed.
+\usepackage[T1]{fontenc}
+%\IfFileExists{tgschola.sty}{\usepackage{tgschola}}{%
+\IfFileExists{tgtermes.sty}{\usepackage{tgtermes}}{%
+  \IfFileExists{tgpagella.sty}{\usepackage{tgpagella}}{}}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{calc}
@@ -278,6 +285,15 @@
     listed.\par}\medskip
     \input{build/\jobname_links.tex}%
     \zlabel{book-links-appendix-end}\xdef\bk@cur@append{\bk@here}}{}}
+
+% \bookpageref{KEY}: after a link in the front matter (book-pagerefs.lua).
+% In the print version, " (p. N)", the page the link goes to, when
+% book_links.py found it inside the book (build/<jobname>_pagerefs.tex, from
+% the previous pass); otherwise nothing.
+\newcommand\bookpagerefdef[2]{\expandafter\gdef\csname bk@pr@#1\endcsname{#2}}
+\AtBeginDocument{\IfFileExists{build/\jobname_pagerefs.tex}{\input{build/\jobname_pagerefs.tex}}{}}
+\newcommand\bookpageref[1]{\onlyInPrint{\ifcsname bk@pr@#1\endcsname
+  \nobreak\ (p.~\csname bk@pr@#1\endcsname)\fi}}
 
 % At the end: write the counts for the next pass (.aux) and for the
 % terminal (.counts)

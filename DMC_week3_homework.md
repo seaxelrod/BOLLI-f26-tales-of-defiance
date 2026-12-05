@@ -27,7 +27,7 @@ I'd suggest the second one. It follows a 2018 conversation between Joe Rogan and
 2. How is it being controlled?
 
 
-### Questions in ["The Comfortable Prison: The Matrix and the Philosophers"](mind_control_3/the_matrix_and_the_philosophers.html)
+### Questions in ["The Comfortable Prison: *The Matrix* and the Philosophers"](mind_control_3/the_matrix_and_the_philosophers.html)
 
 
 1. Where does the film fit in our arc?

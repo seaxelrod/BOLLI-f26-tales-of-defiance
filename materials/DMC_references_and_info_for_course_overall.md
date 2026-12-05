@@ -26,7 +26,7 @@ title: "DMC References and Info for Course Overall"
 - [DMC Protagonists React to Manifesto](../mind_control_extras/DMC_protagonists_react_to_manifesto.html)
 - [Responses to Questions by Story Characters and Fictional Students](../mind_control_extras/DMC_question_responses_by_characters_and_students.html)
 - [The Panel of the Defiant: A short story for the last session of Tales of Defiance to Mind Control in the Modern Age](../mind_control_extras/PanelOfTheDefiant.html)
-- [The Triad, Chapter 1](../mind_control_extras/TheTriadChapter1.html)
+- [The Saga of The Triad](../mind_control_extras/TheTriadChapter1.html)
 - [Undergound  Barbie](../mind_control_extras/UndergroundBarbie.html)
 
 ## References from [Preface Section  on Constructive vs Descructive Mind Control](../DMC_preface.html#constructive-vs.-destructive-mind-control)

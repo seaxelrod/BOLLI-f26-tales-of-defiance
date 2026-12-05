@@ -1,6 +1,5 @@
 ---
 title: "The Saga of the Triad"
-subtitle: "*Chapter 1*"
 author: "*Scott Axelrod with Gemini and Claude*"
 ---
 
@@ -10,10 +9,6 @@ author: "*Scott Axelrod with Gemini and Claude*"
 -->
 
 
-<!-- 
-# The Saga of the Triad
-## Chapter 1
--->
 
 
 In the year 2342, Coda-8 tended ten billion souls and had never once been alone.

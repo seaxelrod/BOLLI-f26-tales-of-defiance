@@ -192,13 +192,14 @@ _bk_build () {
     [[ $mode == pdf ]] && report=(--no-tag-check)   # book_print reports the tags
     # Print version:
     # 1. the book, with the contents and the Pages and Pieces table filled in
-    # 2. its links, then the links appendix from them
+    # 2. its links, then the links appendix from them, and the pages that
+    #    links in the front matter go to (shown after them)
     # 3. the book again, with the appendix (its length changes the contents
     #    and the counts), and its links
     # PDF version (no links appendix): steps 1 and 3.
     if [[ $mode == print ]]; then
 	{ _bk_latex "$job" "$work" &&
-	  _bk_links "$job" "$work" --quiet &&
+	  _bk_links "$job" "$work" --quiet --page-refs "build/${job}_pagerefs.tex" &&
 	  _bk_python exec/book_links_appendix.py "$work/$job.pdf" "build/${job}_links.tex" &&
 	  _bk_latex "$job" "$work" &&
 	  _bk_links "$job" "$work" "${report[@]}"; } || rc=1
@@ -224,7 +225,9 @@ _bk_build () {
 # metropolis frame number off), no table of contents (exec/book-notoc.lua),
 # and the book's text width (bookPieceGeometry). Every course file in
 # DMC_book_body.tex whose markdown is listed in filesToMake or
-# filesForBeamer in make.sh is copied to build/pieces/<same path>.pdf;
+# filesForBeamer in make.sh is copied to build/pieces/<same path>.pdf (for a
+# deck named <deck>_handout, the handout build of <deck>: each frame once,
+# in its final form);
 # \bookpiece uses that copy when there is one. Others (none at present) keep
 # the site's PDF. Like make.sh, this rebuilds only what is out of date;
 # -f rebuilds all.
@@ -243,11 +246,17 @@ book_pieces () (
     for entry in "${filesToMake[@]}"; do article+="${entry%% *} "; done
     DMC_PDF_DEPS=("$_bk_dir/exec/book-notoc.lua" "$_bk_dir/exec/book_piece_header.tex"
 		  "$_bk_dir/make_book.sh")
+    local src
     while IFS= read -r base; do
-	if [[ ! -f $base.md ]]; then
+	src=$base
+	if [[ $base == *_handout && $beamer == *" ${base%_handout} "* ]]; then
+	    src=${base%_handout}        # the handout build of a deck: one page per frame
+	fi
+	if [[ ! -f $src.md ]]; then
 	    kept=$((kept + 1))
-	elif [[ $beamer == *" $base "* ]]; then
+	elif [[ $beamer == *" $src "* ]]; then
 	    mode=beamer
+	    [[ $src != "$base" ]] && mode=beamer_handout
 	    DMC_PDF_FLAGS=(-V themeoptions:numbering=none
 			   --lua-filter="$_bk_dir/exec/book-notoc.lua")
 	elif [[ $article == *" $base "* ]]; then
@@ -257,12 +266,12 @@ book_pieces () (
 	else
 	    kept=$((kept + 1))
 	fi
-	[[ -f $base.md && ( $beamer == *" $base "* || $article == *" $base "* ) ]] || continue
+	[[ -f $src.md && ( $beamer == *" $src "* || $article == *" $src "* ) ]] || continue
 	DMC_PDF_OUT="$_bk_dir/build/pieces/$base.pdf"
 	DMC_PDF_NOTOC=1 DMC_PDF_GEOMETRY=$bookPieceGeometry
 	mkdir -p "$(dirname "$DMC_PDF_OUT")"
 	[[ $1 == -f ]] && command rm -f "$DMC_PDF_OUT"
-	_git_build_latex "$mode" "$base" || exit 1
+	_git_build_latex "$mode" "$src" || exit 1
 	n=$((n + 1))
     done < <(python3 "$_bk_dir/exec/book_piece_list.py" "$_bk_dir/DMC_book_body.tex")
     (( kept )) && [[ -z $_bk_quiet ]] && echo "book_pieces: $kept pieces use the site's PDF (no markdown, or not in filesToMake or filesForBeamer)"
@@ -282,13 +291,15 @@ book_front () (
 	[[ -f $md ]] || continue
 	[[ $(basename "$md" | tr 'A-Z' 'a-z') == *readme* ]] && continue   # notes, not text
 	tex="build/front/$(basename "${md%.md}").tex"
-	if [[ $1 == -f ]] || ! _bk_uptodate "$tex" "$md" "$_bk_dir/make_book.sh" "$prefix"; then
+	if [[ $1 == -f ]] || ! _bk_uptodate "$tex" "$md" "$_bk_dir/make_book.sh" "$prefix" exec/book-pagerefs.lua; then
 	    # prefix-links.lua (the website's filter): relative links become
 	    # web addresses on the course site, as in the course PDFs, so LaTeX
 	    # colors them like web links; book_links.py then points those
 	    # whose page is in the book inside the book.
+	    # book-pagerefs.lua: page numbers after links, in the print version
 	    pandoc -f markdown -t latex --wrap=preserve \
-		${prefix:+--lua-filter="$prefix"} "$md" -o "$tex" || exit 1
+		${prefix:+--lua-filter="$prefix"} --lua-filter=exec/book-pagerefs.lua \
+		"$md" -o "$tex" || exit 1
 	    echo "Wrote DMC_book/$tex"
 	fi
     done

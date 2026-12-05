@@ -85,6 +85,8 @@ def tex_text(s):
     s = unicodedata.normalize('NFKC', s)          # e.g. "ﬁ" ligature -> "fi"
     keep = set('‘’“”–—…•€')
     s = ''.join(ch if ord(ch) < 256 or ch in keep else '?' for ch in s)
+    # control characters (pdftotext gives some for unusual glyphs): drop them
+    s = ''.join(ch for ch in s if ch >= ' ' and not 0x7f <= ord(ch) < 0xa0)
     out = []
     for ch in s:
         if ch == '\\':

@@ -1,23 +1,63 @@
 #!/bin/bash
-
-# custom make script for "Tales of Defiance Course"
-#  Main function is to convert .md pages to .html and .pdf
-# source this file in shell to define function for each step in making
+# make.sh: build the website for "Tales of Defiance to Mind Control in the
+# Modern Age" (BOLLI, Fall 2026) from its markdown sources. Source this file
+# from the git folder, then run a command:
 #
-# Possible changes:
-#  Add pandoc flag "-f markdown-blank_before_list" so that I don't need a newline before starting a list.
+#     git> . ./make.sh
+#     git> git_make_all             everything that is out of date
+#
+# Building (each step skips files whose output is newer than everything it
+# is made from):
+#     git_makehtml FILE [DEPS]      FILE.md -> FILE.html (with a contents)
+#     git_makehtml_notoc FILE       the same, without a contents
+#     git_makepdf FILE [DEPS]       FILE.md -> FILE.pdf (xelatex)
+#     git_makebeamer FILE           a slide deck: FILE.md -> FILE.pdf
+#     git_makebeamer_withnotes FILE     FILE_withnotes.pdf, notes on a 2nd screen
+#     git_makebeamer_onlynotes FILE     FILE_onlynotes.pdf, the notes alone
+#     git_makebeamer_handout FILE       FILE_handout.pdf, each frame once, in
+#                                       its final form (for mailing)
+#     git_make_local_pdf FILE.pdf   FILE_locallinks.pdf, with links to the
+#                                   local copy of the site (exec/pdf_local_links.py)
+#     git_makehtml_all              every file in filesToMake -> .html
+#     git_makepdf_all               every file in filesToMake -> .pdf
+#     git_makebeamer_all            every deck in filesForBeamer, all four builds
+#     git_make_latest [FILE]        all builds of one deck (default: Week 5)
+#     git_make_dev                  index_dev.html: index.html without the
+#                                   lines marked @@DEV@@
+#     git_make_all                  all of the above
+#
+# Cleaning:  git_clean_html, git_clean_pdf, git_clean_beamer remove the
+#            built files (only those with a markdown source).
+# Viewing:   git_testlocal serves the site at http://localhost:8000/
+#            (exec/serve.py); git_pdfpc FILE.pdf presents a deck with pdfpc.
+# Git:       git_push [comment]        commit everything and push
+#            git_push_small [comment]  the same, leaving out files over 1 MB
+#            git_dump_history [comment]  replace all history with one commit
+# Checks:    funny_quote_search, funny_quote_all_search, generate_debug look
+#            for curly quotes where they break the LaTeX build.
+#
+# The course book is built separately, by DMC_book/make_book.sh (see
+# DMC_book/README_book.md); it uses _git_build_latex below for its copies of
+# the course pieces.
+#
+# Needs pandoc, xelatex (with the metropolis Beamer theme and fontawesome5),
+# and the Python in .venv (see README.md). Filters are in filters/.
 
 # =======================
-# Flags and files
+# Settings and file lists
 # =======================
 
-
+# The site's Python (.venv) comes first on the path
 DMC_PYTHON_VENV_BIN=`pwd`"/.venv/bin"
 export PATH="$DMC_PYTHON_VENV_BIN:$PATH"
 
+# Contents for documents (PDF and HTML): two levels of headings
 export TOCFLAGS_standard="--toc --toc-depth=2"
 export TOCFLAGS="$TOCFLAGS_standard"
 
+# Documents built as HTML and PDF: path without .md, then any files it
+# includes or depends on (a change to them rebuilds it). Add
+# "filters/highlight_pdf.py" to run that post-processing on the PDF.
 export filesToMake=(
   # in index.html
   course_web_site_instructions
@@ -75,7 +115,7 @@ export filesToMake=(
   mind_control_4/PerfectMatch_SummaryWithConcepts
   mind_control_4/Claude_compact_notes_midDraft8
   mind_control_4/week4_click_guide
-  mind_control_4/digital_technologies_market_cap_2021212_to_20261122
+  mind_control_4/digital_technologies_market_cap_20121212_to_20261122
   mind_control_4/Week4_presentation_TOC
   mind_control_4/perfect_match_youtube_summary
   mind_control_5/Big_Babies_Having_Tantrums
@@ -83,6 +123,7 @@ export filesToMake=(
   mind_control_5/notes_from_a_spare_room
 )
 
+# Slide decks (Beamer), in the same form
 export filesForBeamer=(
   mind_control_3/week3_presentation
   mind_control_4/week4_presentation
@@ -90,9 +131,11 @@ export filesForBeamer=(
 )
 
 # ====================
-# helper function
+# Helpers
 # ====================
 
+# is_newer_than_all TARGET DEP...: true if TARGET exists and is newer than
+# every DEP. A missing DEP gives a warning and counts as newer.
 is_newer_than_all() {
   local target="$1"
   shift
@@ -118,6 +161,8 @@ is_newer_than_all() {
   return 0
 }
 
+# _lookup_deps FILE: the dependencies listed for FILE in filesToMake or
+# filesForBeamer
 _lookup_deps() {
     local target="$1"
     local item
@@ -133,8 +178,12 @@ _lookup_deps() {
 }
 
 # ==========================================
-#  Core Engine: Markdown to HTML
+#  Core engine: markdown to HTML
 # ==========================================
+# _git_build_html MODE FILE [DEPS]: MODE is toc (add a contents unless the
+# file's YAML says toc: false or toc-html: false) or notoc. Pages get the
+# site's header.html, styles.css and nav-sync.js, with a timestamp so
+# browsers reload them.
 _git_build_html () {
     local mode=$1
     local filebase=$2
@@ -162,6 +211,7 @@ _git_build_html () {
         filterDir="${thisDir}/filters"
         TIMESTAMP=`timestring` # or $(date +%s)
 
+        # Relative path back to the site root: "../" per folder level
         # 1. Strip away all characters EXCEPT slashes
         local slashes="${filebase//[^\/]/}"
         # 2. Replace every remaining slash with "../"
@@ -196,8 +246,21 @@ git_makehtml_notoc () {
 }
 
 # ==========================================
-#  Core Engine: Markdown to LaTeX/PDF
+#  Core engine: markdown to LaTeX/PDF
 # ==========================================
+# _git_build_latex MODE FILE [DEPS]: MODE is article, beamer,
+# beamer_withnotes, beamer_onlynotes or beamer_handout. Runs pandoc with
+# xelatex in the file's own folder (so includes and relative paths work),
+# with header.tex and the filters:
+#   pandoc-include.lua      "!include file.md" paragraphs
+#   highlight.lua           <YELLOW>...</YELLOW> etc. highlighting
+#   toc-if-headings.lua     no contents for a file without headings
+#   table-pipe.lua          table formatting
+#   prefix-links.lua        relative links -> course website addresses
+#   straighten-quotes.lua   curly quotes where they break LaTeX
+#   pdf-anchors.lua         PDF anchors for #ids (links into the PDF)
+#   beamer-section-anchors.lua  PDF anchors on deck section title pages
+#
 # For the book (DMC_book/make_book.sh, book_pieces), these optional
 # variables change a build; they are unset for the website:
 #   DMC_PDF_OUT        output file (absolute path) instead of <filebase>.pdf
@@ -250,7 +313,7 @@ _git_build_latex () {
     done
 
     # Recompile if output doesn't exist OR dependencies are newer
-    if is_newer_than_all "$out" "$src" "header.tex" "filters/pandoc-include.lua" "filters/prefix-links.lua" "filters/table-pipe.lua" "filters/pandoc_markdown_dual_tables.py" "filters/pdf-anchors.lua" "${deps[@]}" "${DMC_PDF_DEPS[@]}"; then
+    if is_newer_than_all "$out" "$src" "header.tex" "filters/pandoc-include.lua" "filters/prefix-links.lua" "filters/table-pipe.lua" "filters/pandoc_markdown_dual_tables.py" "filters/pdf-anchors.lua" "filters/beamer-section-anchors.lua" "${deps[@]}" "${DMC_PDF_DEPS[@]}"; then
         : # echo "$out is up to date."
     else
         echo "Compiling $src -> $out ($mode)..."
@@ -271,19 +334,16 @@ _git_build_latex () {
             format_flags="-t beamer -V theme:metropolis"
 
             # Dynamically inject note options for specific builds
-	    notes_flags=()
+            notes_flags=()
             if [[ "$mode" == "beamer_withnotes" ]]; then
-		# pgfpages misplaces links inside notes (they land on the slide),
+                # pgfpages misplaces links inside notes (they land on the slide),
                 # so strip links from notes in this build only
                 notes_flags=(-V header-includes='\usepackage{pgfpages}'
                              -V header-includes='\setbeameroption{show notes on second screen=right}'
-			     --lua-filter="${filterDir}/notes-nolinks.lua")
-   
-
-		
+                             --lua-filter="${filterDir}/notes-nolinks.lua")
             elif [[ "$mode" == "beamer_onlynotes" ]]; then
                 notes_flags=(-V header-includes='\setbeameroption{show only notes}'
-			     -V classoption:handout)
+                             -V classoption:handout)
             elif [[ "$mode" == "beamer_handout" ]]; then
                 # one page per frame in its final form, no notes (for mailing)
                 notes_flags=(-V classoption:handout)
@@ -314,14 +374,15 @@ _git_build_latex () {
          --lua-filter="${filterDir}/table-pipe.lua" \
          --lua-filter="${filterDir}/prefix-links.lua" \
          --lua-filter="${filterDir}/straighten-quotes.lua" \
-	 --lua-filter="${filterDir}/pdf-anchors.lua" \
+         --lua-filter="${filterDir}/pdf-anchors.lua" \
+         --lua-filter="${filterDir}/beamer-section-anchors.lua" \
          --math-method=mathjax \
          -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V toccolor=blue \
          "${DMC_PDF_FLAGS[@]}" \
          -o "$out_file" || exit 1
 
          if [[ "$use_hl_pdf" -eq 1 ]]; then
-	     echo Running: "${thisDir}/.venv/bin/python3" "${filterDir}/highlight_pdf.py" "$src_file" "$out_file" 
+             echo Running: "${thisDir}/.venv/bin/python3" "${filterDir}/highlight_pdf.py" "$src_file" "$out_file"
              "${thisDir}/.venv/bin/python3" "${filterDir}/highlight_pdf.py" "$src_file" "$out_file" || exit 1
          fi
         )
@@ -349,8 +410,8 @@ git_makebeamer_handout () {
 }
 
 # ==================================
-# iterating through arrays
-# ===================================
+# Building everything
+# ==================================
 
 git_makehtml_all () {
     for fileArgs in "${filesToMake[@]}"
@@ -367,25 +428,25 @@ git_makepdf_all () {
     done
 }
 
-
-
+# git_make_local_pdf FILE.pdf: FILE_locallinks.pdf, with the course-site
+# links pointing to the local copy (http://localhost:8000/), for presenting
+# from this computer
 git_make_local_pdf () {
     local src=$1
     local out="${src%.pdf}_locallinks.pdf"
 
-    if is_newer_than_all "$out" "$src";then
+    if is_newer_than_all "$out" "$src"; then
         : echo "$out is up to date."
     else
         echo "Changing $src -> $out"
-	.venv/bin/python3 exec/pdf_local_links.py "$src"
+        .venv/bin/python3 exec/pdf_local_links.py "$src"
     fi
 }
-
 
 git_makebeamer_all () {
     for fileArgs in "${filesForBeamer[@]}"
     do
-	local -a args=($fileArgs)
+        local -a args=($fileArgs)
         git_makebeamer_withnotes $fileArgs || return 1
         git_make_local_pdf "${args[0]}_withnotes.pdf" || return 1
         git_makebeamer $fileArgs || return 1
@@ -394,13 +455,14 @@ git_makebeamer_all () {
     done
 }
 
+# git_make_latest [FILE]: all builds of the deck being worked on
 git_make_latest() {
     if [ "$#" -eq 0 ]; then
-	# draftNum=2
-	# src="mind_control_5/week5_presentation_draft${draftNum}"
-	src="mind_control_5/week5_presentation"
+        # draftNum=2
+        # src="mind_control_5/week5_presentation_draft${draftNum}"
+        src="mind_control_5/week5_presentation"
     else
-	src="$1"
+        src="$1"
     fi
     echo "git_make_latest: src=$src"
     git_makebeamer_withnotes "$src"  || return 1
@@ -420,8 +482,8 @@ git_make_all() {
 }
 
 # ==================================
-# cleaning
-# ===================================
+# Cleaning
+# ==================================
 
 git_clean_html () {
     for fileArgs in "${filesToMake[@]}"; do
@@ -466,9 +528,16 @@ git_clean_beamer () {
 }
 
 # ==========================
-# testing locally
-# ===========================
+# Viewing the site locally
+# ==========================
 
+# git_testlocal: serve the site at http://localhost:8000/ without caching
+# (exec/serve.py), so edits show on reload
+git_testlocal () {
+    python3 exec/serve.py
+}
+
+# older versions: with browser caching, and an inline no-cache server
 git_testlocal_allowcache  () {
     open http://localhost:8000/index.html
     python3 -m http.server 8000
@@ -483,14 +552,11 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 socketserver.TCPServer(('', 8000), NoCacheHandler).serve_forever()"
 }
 
-git_testlocal () {
-    python3 exec/serve.py
-}
-
 # =======================
-# git admin
-# ========================
+# Git
+# =======================
 
+# git_push [comment]: commit every change and push (default comment "changes")
 git_push () {
     if [ -z "$1" ]; then
         comment="changes";
@@ -562,7 +628,7 @@ git_dump_history () {
 }
 
 # =======================
-# display
+# Presenting
 # =======================
 
 git_pdfpc () {
@@ -571,9 +637,11 @@ git_pdfpc () {
 }
 
 # =====================
-# development
-# =======================
+# Development
+# =====================
 
+# git_make_dev: index_dev.html, which is index.html without the lines marked
+# @@DEV@@
 git_make_dev() {
     if is_newer_than_all index_dev.html index.html; then
         :
@@ -583,6 +651,8 @@ git_make_dev() {
     fi
 }
 
+# Curly quotes in markdown where LaTeX can't take them: in URLs, inline
+# code, and code blocks
 funny_quote_all_search () {
     grep -rnE "\([^\)]*[“”‘’][^\)]*\)|\<[^\>]*[“”‘’][^\>]*\>" ./*.md ./*/*.md ./*/*/*.md
 }
@@ -599,7 +669,8 @@ funny_quote_search () {
     echo
 }
 
-
+# generate_debug: build DMC_preface.md to debug.tex and report where curly
+# quotes or missing characters break the LaTeX build
 generate_debug () {
     pandoc DMC_preface.md -s \
       --lua-filter=filters/pandoc-include.lua \
@@ -628,6 +699,7 @@ generate_debug () {
     echo
 }
 
+# git_beamer_template: print pandoc's Beamer template
 git_beamer_template () {
     pandoc -D beamer
 }

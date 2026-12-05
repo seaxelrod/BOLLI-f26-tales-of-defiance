@@ -35,6 +35,10 @@ Options:
   --core-refs PATH    the core references page, relative to the site root,
                       without extension, for the tag check
   --no-tag-check      skip the tag check
+  --page-refs FILE    write, for each link on the pages LaTeX made (front
+                      matter) that now goes inside the book, the page it
+                      goes to, as \\bookpagerefdef{KEY}{page} (see
+                      book-pagerefs.lua), for the print version
   --tag-checked "P .." pieces (relative to the site root, no extension)
                       whose tags are settled by hand and not checked
 
@@ -64,6 +68,7 @@ ap.add_argument('--quiet', action='store_true')
 ap.add_argument('--core-refs', default='')
 ap.add_argument('--tag-checked', default='')
 ap.add_argument('--no-tag-check', action='store_true')
+ap.add_argument('--page-refs', default='')
 opt = ap.parse_args()
 
 site_urls = [u if u.endswith('/') else u + '/' for u in opt.site_urls.split()]
@@ -110,6 +115,14 @@ for line in open(opt.pieces, encoding='utf-8'):
     by_stem[os.path.splitext(rp)[0]] = pieces[rp]
     path_of[id(pdf)] = rp
     src_dirs[rp], shown[rp] = os.path.dirname(rp), rp
+    # a copy made by book_pieces stands for the site file at the same path
+    # (build/pieces/X.pdf for ../X.pdf), whether or not site= names another
+    rel = os.path.relpath(rp, os.path.realpath('build/pieces'))
+    if not rel.startswith('..'):
+        own = os.path.realpath(os.path.join(site_root, rel))
+        by_stem[os.path.splitext(own)[0]] = pieces[rp]
+        site_alias[own] = rp
+        src_dirs[rp], shown[rp] = os.path.dirname(own), own
     if site:            # the site file it stands for: links to it come here
         srp = os.path.realpath(site)
         by_stem[os.path.splitext(srp)[0]] = pieces[rp]
@@ -225,6 +238,7 @@ def add_annot(bp, new):
 
 
 copied = internal = 0
+page_refs = {}          # key -> page label, for links in the front matter
 linked_from = {}        # realpath -> set of realpaths of pieces linking to it
 no_anchor = {}          # URL -> {source -> set of pages}
 
@@ -296,11 +310,20 @@ for i, bp in enumerate(book.pages):
             del a['/A']
             a.Dest = d
             internal += 1
+            target = page_index.get(d[0].objgen)
+            if target is not None:
+                page_refs[re.sub(r'[^A-Za-z0-9]', '', uri)] = \
+                    book.pages[target].label or str(target + 1)
         elif not SCHEME.match(uri) and not uri.startswith(('#', '/')):
             path, _, frag = uri.partition('#')
             act.URI = String(web_address(path, site_root) + ('#' + frag if frag else ''))
 
 book.save(opt.book)
+if opt.page_refs:
+    with open(opt.page_refs, 'w', encoding='utf-8') as f:
+        f.write('% Written by book_links.py: pages that links in the front matter go to\n')
+        for key, label in sorted(page_refs.items()):
+            f.write(f'\\bookpagerefdef{{{key}}}{{{label}}}\n')
 if opt.quiet:
     sys.exit(0)
 
