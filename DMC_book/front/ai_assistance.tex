@@ -1,0 +1,13 @@
+% The AI Assistance page. The tables come from build/<job>_ai.tex, which
+% exec/book_examine.py --tex writes during the book build, from the pieces
+% of the previous LaTeX pass and the YAML headers of their markdown on the
+% course site. The text below is a draft: edit freely.
+Many of the pieces in this book were written with the help of an AI
+assistant, Claude or Gemini, and say so in their author line. The first
+table counts those pieces and their pages for each kind of material
+described in the introduction; the presentations, the reference pages,
+and this front matter are not counted. The list below it names them,
+week by week.
+
+\IfFileExists{build/\jobname_ai.tex}{\input{build/\jobname_ai.tex}}{%
+  \textit{(The tables are filled in by the book build.)}}

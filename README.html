@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Scott, assisted by Claude Anthropicson" />
+  <title>README</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="styles.css?v=2612041844" />
+  <script src="nav-sync.js?v=2612041844"></script>
+  
+  <!--
+    The Better Approach: Target External Links Automatically
+     Instead of a global rule that overrides your iframe, you can drop a tiny JavaScript snippet into your Pandoc header or template.
+     This script scans your page on load and applies target="_blank" rel="noopener" only to links that point outside your site:
+  -->
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a').forEach(link => {
+        // If the link goes to an external website (has a different hostname)
+        if (link.hostname && link.hostname !== window.location.hostname) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener');
+        }
+      });
+    });
+  </script>
+
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">README</h1>
+<p class="subtitle">The course website for Tales of Defiance to Mind
+Control in the Modern Age</p>
+<p class="author">Scott, assisted by Claude Anthropicson</p>
+<p class="date">Dec 4, 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#what-is-where" id="toc-what-is-where">What is
+where</a></li>
+<li><a href="#building-the-website"
+id="toc-building-the-website">Building the website</a></li>
+<li><a href="#building-the-book" id="toc-building-the-book">Building the
+book</a></li>
+<li><a href="#software" id="toc-software">Software</a></li>
+<li><a href="#setting-up-the-repository-done-once-aug-2026"
+id="toc-setting-up-the-repository-done-once-aug-2026">Setting up the
+repository (done once, Aug 2026)</a></li>
+<li><a href="#log" id="toc-log">Log</a></li>
+</ul>
+</nav>
+<p>This folder (<code>git</code>) holds the website for the BOLLI course
+<em>Tales of Defiance to Mind Control in the Modern Age</em> (Fall
+2026), and the course book built from it.</p>
+<ul>
+<li>GitHub repository: <code>BOLLI-f26-tales-of-defiance</code></li>
+<li>Website: <a
+href="https://seaxelrod.github.io/BOLLI-f26-tales-of-defiance/"
+class="uri">https://seaxelrod.github.io/BOLLI-f26-tales-of-defiance/</a>
+(GitHub Pages, from the <code>main</code> branch)</li>
+</ul>
+<h1 id="what-is-where">What is where</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code>, <code>index_dev.html</code></td>
+<td>the site’s main page, with the dropdown menu;
+<code>index_dev.html</code> is made from it by
+<code>git_make_dev</code></td>
+</tr>
+<tr>
+<td><code>DMC_*.md</code></td>
+<td>homework pages, syllabus, course preface, notes on the stories</td>
+</tr>
+<tr>
+<td><code>mind_control_1/</code> … <code>mind_control_5/</code></td>
+<td>each week’s presentation and other material</td>
+</tr>
+<tr>
+<td><code>mind_control_extras/</code></td>
+<td>extras not tied to one week</td>
+</tr>
+<tr>
+<td><code>materials/</code></td>
+<td>references and info pages, transcripts, summaries</td>
+</tr>
+<tr>
+<td><code>images/</code></td>
+<td>images shared by the pages and decks</td>
+</tr>
+<tr>
+<td><code>header.html</code>, <code>header.tex</code>,
+<code>styles.css</code>, <code>nav-sync.js</code></td>
+<td>what every web page and PDF is built with</td>
+</tr>
+<tr>
+<td><code>filters/</code></td>
+<td>pandoc filters (see <code>_git_build_latex</code> in
+<code>make.sh</code>)</td>
+</tr>
+<tr>
+<td><code>exec/</code></td>
+<td>helper scripts: the local web server, local-link PDFs,
+highlighting</td>
+</tr>
+<tr>
+<td><code>make.sh</code></td>
+<td>builds the website: markdown to HTML and PDF</td>
+</tr>
+<tr>
+<td><code>DMC_book/</code></td>
+<td>the course book; see <code>DMC_book/README_book.md</code></td>
+</tr>
+<tr>
+<td><code>DMC_book.pdf</code></td>
+<td>the book’s PDF version, linked from the website</td>
+</tr>
+<tr>
+<td><code>.venv/</code></td>
+<td>the site’s Python</td>
+</tr>
+</tbody>
+</table>
+<h1 id="building-the-website">Building the website</h1>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span><span class="op">&gt;</span> . ./make.sh</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span><span class="op">&gt;</span> git_make_all</span></code></pre></div>
+<p><code>make.sh</code> must be sourced from this folder. Each step
+rebuilds only the files whose markdown, includes, header or filters are
+newer than their output. The header of <code>make.sh</code> lists all
+the commands. The most used:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git_make_all</code></td>
+<td>everything that is out of date</td>
+</tr>
+<tr>
+<td><code>git_makehtml FILE</code>, <code>git_makepdf FILE</code></td>
+<td>one page (FILE without <code>.md</code>)</td>
+</tr>
+<tr>
+<td><code>git_make_latest [FILE]</code></td>
+<td>all four builds of the deck being worked on</td>
+</tr>
+<tr>
+<td><code>git_testlocal</code></td>
+<td>serve the site at <a href="http://localhost:8000/"
+class="uri">http://localhost:8000/</a></td>
+</tr>
+<tr>
+<td><code>git_push [comment]</code></td>
+<td>commit everything and push to GitHub</td>
+</tr>
+<tr>
+<td><code>git_push_small [comment]</code></td>
+<td>the same, leaving out files over 1 MB (e.g. rebuilt PDFs)</td>
+</tr>
+<tr>
+<td><code>git_dump_history [comment]</code></td>
+<td>replace all history with one commit (asks first)</td>
+</tr>
+</tbody>
+</table>
+<p>To add a page: write <code>path/name.md</code>, add
+<code>path/name</code> to <code>filesToMake</code> in
+<code>make.sh</code> (followed by any files it <code>!include</code>s),
+and add it to the dropdown in <code>index.html</code>. Slide decks go in
+<code>filesForBeamer</code>.</p>
+<p>Each deck gets four PDFs: <code>deck.pdf</code> (to present),
+<code>deck_withnotes.pdf</code> (notes on a second screen),
+<code>deck_onlynotes.pdf</code>, and <code>deck_handout.pdf</code> (each
+frame once, for mailing). <code>deck_withnotes_locallinks.pdf</code> has
+its links pointed at the local copy of the site.</p>
+<h1 id="building-the-book">Building the book</h1>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span><span class="op">&gt;</span> . DMC_book/make_book.sh<span class="kw">;</span> <span class="ex">book_all</span></span></code></pre></div>
+<p>The book doesn’t need the website to be built first: it makes its own
+copies of the pieces from their markdown, through <code>make.sh</code>.
+See <code>DMC_book/README_book.md</code>.</p>
+<h1 id="software">Software</h1>
+<ul>
+<li>pandoc</li>
+<li>TeX Live with xelatex and pdflatex, the metropolis Beamer theme, and
+fontawesome5 (MacPorts TeX Live 2024)</li>
+<li>poppler (<code>pdfinfo</code>, <code>pdftotext</code>),
+<code>pdftk</code> (for the book’s Week 1 deck), Ghostscript
+(<code>gs</code>, optional, for <code>book_shrink</code>)</li>
+<li>Python in <code>.venv</code>, created once, here:</li>
+</ul>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span><span class="op">&gt;</span> python3 <span class="at">-m</span> venv .venv</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span><span class="op">&gt;</span> .venv/bin/pip install pdfplumber pypdf pikepdf python-pptx</span></code></pre></div>
+<p><code>pdfplumber</code> and <code>pypdf</code> are for highlighting
+(<code>filters/highlight_pdf.py</code>); <code>pikepdf</code> for links
+in the book and <code>exec/pdf_local_links.py</code>;
+<code>python-pptx</code> for the PowerPoint decks
+(<code>pdf_popup.py</code>, and the book’s <code>book_week1</code>).
+When pip needs upgrading:
+<code>.venv/bin/python3 -m pip install --upgrade pip</code>.</p>
+<h1 id="setting-up-the-repository-done-once-aug-2026">Setting up the
+repository (done once, Aug 2026)</h1>
+<p>Create the local repository:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /Users/axelrod/writing/j26/2026f_BOLLI/2026f_mind_control/git</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Initial commit with compiled site files&quot;</span></span></code></pre></div>
+<p>Create <code>BOLLI-f26-tales-of-defiance</code> on GitHub:</p>
+<ul>
+<li>Click the + icon in the top-right corner, then New repository.</li>
+<li>Name it, and set it to Public (GitHub Pages needs a public
+repository unless you have a paid GitHub Pro or Enterprise
+account).</li>
+<li>Don’t initialize it with a README, .gitignore, or license.</li>
+<li>Click Create repository.</li>
+</ul>
+<p>Link the local folder and push:</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-M</span> main</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin https://github.com/seaxelrod/BOLLI-f26-tales-of-defiance.git</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin main</span></code></pre></div>
+<h1 id="log">Log</h1>
+<ul>
+<li><strong>Aug 15, 2026:</strong> converted the logo to SVG:
+<code>pdf2svg BOLLI_logo.pdf BOLLI_logo.svg</code>. A PNG version
+(<code>sips -s format png BOLLI_logo.pdf --out BOLLI_logo.png</code>)
+came out fuzzy, so I deleted it.</li>
+<li><strong>Nov 19, 2026:</strong> created the Python venv
+<code>.venv</code> (see Software).</li>
+<li><strong>Dec 2026:</strong> the course book moved into
+<code>DMC_book/</code>, with its own build
+(<code>DMC_book/make_book.sh</code>).</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,7 @@
+% book_piece_header.tex: added to header.tex for the book's copies of the
+% course documents (book_pieces in make_book.sh; not for slides). No page
+% numbers: the book puts its own at the bottom of every page.
+\makeatletter
+\let\ps@plain\ps@empty   % \maketitle's first page too
+\makeatother
+\pagestyle{empty}

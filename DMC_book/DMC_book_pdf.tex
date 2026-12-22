@@ -1,0 +1,16 @@
+% PDF version of the book, for the website: clickable links, front and back
+% covers. Build with book_pdf (see make_book.sh), which runs pdflatex on
+% this file from the DMC_book folder.
+\documentclass[11pt,twoside,openany]{memoir}
+
+% Switches for the few places the versions differ (as in the 2022 book).
+\newcommand\onlyInPdf[1]{#1}
+\newcommand\onlyInPrint[1]{}
+\newcommand\notInPdf[1]{}
+\newcommand\notInPrint[1]{#1}
+
+\input{book_style}
+
+\begin{document}
+\input{DMC_book_body}
+\end{document}
