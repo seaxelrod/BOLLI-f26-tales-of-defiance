@@ -63,6 +63,13 @@ themselves are the source of truth.*
   were left on github.io on purpose. To do when the paperback is live:
   replace "Paperback: coming in January 2027" on the home page with the
   Amazon link.
+- PDF on the web (Dec 22): no longer committed (64 MB per version). Published
+  as GitHub Releases of seaxelrod/BOLLI-f26-tales-of-defiance by
+  `book_release`, which runs `book_all` first (`book_downloads` for counts); public address
+  crossthinkingpress.com/dmc-book/ = redirect page in seaxelrod.github.io to
+  .../releases/latest/download/DMC_book.pdf. The course index.html's
+  (DEV-commented) book option and the press home page link there. Scott
+  hadn't sent any book links out yet, so nothing needed redirecting.
 
 ## Where the files are
 
@@ -211,6 +218,7 @@ dates. A change to `make_book.sh` rebuilds all piece copies; a change to
   be checked visually).
 
 ## Possible later work (not requested)
+
 
 - Margin notes "-> p. N" for links inside the pieces (print only), if Scott
   changes his mind.

@@ -34,6 +34,8 @@ git> . DMC_book/make_book.sh; book_all
 | `book_shrink` | a smaller `../DMC_book.pdf` | Ghostscript (`brew install ghostscript`) |
 | `book_week1` | the Week 1 presentation without slide numbers, in `pieces/` | the PowerPoint decks; see below |
 | `book_clean` | removes `build/`, so the next `book_all` starts from scratch | |
+| `book_release` | runs `book_all`, then a new GitHub Release of `../DMC_book.pdf` (`-n`: only show what it would do) | the PDF version; needs `gh` |
+| `book_downloads` | download counts of the released PDFs | GitHub, via `gh` |
 | `book_all` | `book_print`, `book_cover`, `book_pdf`, `book_counts` | |
 
 Each command skips its work when its output is newer than everything it is
@@ -194,3 +196,18 @@ Pieces you have settled by hand go in `bookTagChecked` in `make_book.sh`.
 - Right-hand starts: the contents, each front matter text, page 1, each
   week, the links appendix.
 - `book_counts`: the rows add up to the total.
+
+# The PDF version on the web
+
+The PDF version is not committed to the course repository (it is about 64
+MB, and every committed version would stay in the history). It is published
+as a GitHub Release of `bookReleaseRepo` (the course repository) with
+`book_release`, always as `DMC_book.pdf`, so
+
+    https://github.com/seaxelrod/BOLLI-f26-tales-of-defiance/releases/latest/download/DMC_book.pdf
+
+is always the newest. The address to give people is
+**crossthinkingpress.com/dmc-book/**, a small redirect page
+(`dmc-book/index.html`) in the `seaxelrod.github.io` repository that
+forwards to that link. GitHub counts each download; `book_downloads` shows
+the counts. Release files are downloaded rather than shown in the browser.

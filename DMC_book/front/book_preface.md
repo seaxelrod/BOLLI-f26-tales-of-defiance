@@ -69,7 +69,7 @@ made valuable contributions to the discussion no matter how many layers deep the
 
 To help best capture the spirit of the course, I have tried to order the pieces in the book in the same order that  they became available to the students,
 and to annotate the table of contents to indicate which layer each piece belongs to.
-I must admit, however, that what I presented to the students was not a completely clear linear order, since the class and the website were being developed as the course was ongoing.
+I must admit, however, that what I presented to the students was not in a completely clear linear order, since the class and the website were being developed as the course was ongoing.
 If I teach a version two of the course,  I am sure I will make modifications.
 Having the website and the book available from version one
 will hopefully help me explain better at the outset what the choice of  layers is,

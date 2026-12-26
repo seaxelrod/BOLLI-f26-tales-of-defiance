@@ -22,6 +22,11 @@
 #     book_week1    the Week 1 PowerPoint presentation without slide numbers
 #                   (run it, save the copies as PDF in PowerPoint, run again)
 #     book_clean    remove build/ (everything made), to build from scratch
+#     book_release  book_all, then publish ../DMC_book.pdf as a new GitHub
+#                   Release (the address crossthinkingpress.com/dmc-book/
+#                   always gives the newest); -n: only show what it would
+#                   do. Needs gh
+#     book_downloads  download counts of the released PDFs (needs gh)
 #     book_all      book_print, book_cover, book_pdf, book_counts (book_print
 #                   runs book_pieces and book_front first)
 #
@@ -44,6 +49,13 @@ _bk_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # become links inside the book.
 bookSiteUrls='https://seaxelrod.github.io/BOLLI-f26-tales-of-defiance/ http://localhost:8000/'
 bookSiteRoot='..'
+
+# GitHub Releases of the PDF version (book_release, book_downloads): the
+# course site's repository. The file is always attached as DMC_book.pdf, so
+#   https://github.com/<repo>/releases/latest/download/DMC_book.pdf
+# is the newest one; crossthinkingpress.com/dmc-book/ (a redirect page in
+# the seaxelrod.github.io repository) points there.
+bookReleaseRepo='seaxelrod/BOLLI-f26-tales-of-defiance'
 
 # For the tag check (book_print): the core references page (relative to the
 # site root, without extension), and pieces whose tags you have settled by
@@ -463,6 +475,40 @@ book_clean () (
     cd "$_bk_dir" || exit 1
     command rm -rf build
     echo "Removed DMC_book/build/"
+)
+
+# Publish the PDF version as a new GitHub Release, tagged book-YYYY-MM-DD
+# (with -HHMM added if that tag exists). Runs book_all first, so the print
+# version and cover are current too.
+#   book_release        build what is out of date, then create the release
+#   book_release -n     only show the tag and file it would use (no build)
+book_release () (
+    cd "$_bk_dir" || exit 1
+    command -v gh >/dev/null || { echo "book_release: needs the GitHub CLI, gh (brew install gh; gh auth login)" >&2; exit 1; }
+    local pdf="$bookSiteRoot/DMC_book.pdf" tag
+    tag="book-$(date +%Y-%m-%d)"
+    if gh release view "$tag" --repo "$bookReleaseRepo" >/dev/null 2>&1; then
+	tag="book-$(date +%Y-%m-%d-%H%M)"
+    fi
+    if [[ $1 == -n ]]; then
+	echo "would build what is out of date (book_all), then release $pdf as $tag in $bookReleaseRepo"
+	exit 0
+    fi
+    # everything, not just the PDF version, so the print version never falls
+    # behind what is on the web
+    book_all || exit 1
+    gh release create "$tag" "$pdf" --repo "$bookReleaseRepo" --latest \
+	--title "Course book, $(date '+%B %e, %Y' | tr -s ' ')" \
+	--notes "The PDF version of the course book, built $(date '+%B %e, %Y' | tr -s ' ')." || exit 1
+    echo "Released $tag: https://github.com/$bookReleaseRepo/releases/latest/download/DMC_book.pdf"
+)
+
+# Download counts of the released PDFs, newest first, and the total
+book_downloads () (
+    command -v gh >/dev/null || { echo "book_downloads: needs the GitHub CLI, gh" >&2; exit 1; }
+    gh api "repos/$bookReleaseRepo/releases" --paginate \
+	--jq '.[] | "\(.tag_name)\t\([.assets[] | select(.name == "DMC_book.pdf") | .download_count] | add // 0)"' |
+	awk -F'\t' '{ printf "%-24s %6d\n", $1, $2; t += $2 } END { printf "%-24s %6d\n", "Total", t }'
 )
 
 book_all () {
