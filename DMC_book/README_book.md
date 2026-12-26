@@ -211,3 +211,8 @@ is always the newest. The address to give people is
 (`dmc-book/index.html`) in the `seaxelrod.github.io` repository that
 forwards to that link. GitHub counts each download; `book_downloads` shows
 the counts. Release files are downloaded rather than shown in the browser.
+
+To keep a record of the counts over time: `. DMC_book/book_extras.sh;
+book_downloads_log` appends a timestamped line with the newest release's
+count to `book_downloads.log`. Commands that don't build anything go in
+`book_extras.sh`, because any change to `make_book.sh` rebuilds every piece.

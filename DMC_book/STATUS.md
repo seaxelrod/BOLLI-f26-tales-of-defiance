@@ -63,6 +63,12 @@ themselves are the source of truth.*
   were left on github.io on purpose. To do when the paperback is live:
   replace "Paperback: coming in January 2027" on the home page with the
   Amazon link.
+  Home page plan (Dec 22): with the Amazon link, add the line "Prefer not
+  to buy through Amazon? Order through any bookstore, or write to
+  info@crossthinkingpress.com." (no separate bookstore/ISBN line; the ISBN
+  is already on the page). Expanded Distribution is on, so IngramSpark is
+  out for this ISBN; a Lulu storefront stays possible. A reminder is
+  scheduled in the book chat for Jan 24, 2027.
 - PDF on the web (Dec 22): no longer committed (64 MB per version). Published
   as GitHub Releases of seaxelrod/BOLLI-f26-tales-of-defiance by
   `book_release`, which runs `book_all` first (`book_downloads` for counts); public address
@@ -70,6 +76,10 @@ themselves are the source of truth.*
   .../releases/latest/download/DMC_book.pdf. The course index.html's
   (DEV-commented) book option and the press home page link there. Scott
   hadn't sent any book links out yet, so nothing needed redirecting.
+- `book_extras.sh` (Dec 26): commands that build nothing, so they don't
+  touch `make_book.sh` (any change to it rebuilds all pieces). It sources
+  `make_book.sh`. First command: `book_downloads_log`, which appends
+  "YYYYMMDDHHMM <newest release> <count>" to `DMC_book/book_downloads.log`.
 
 ## Where the files are
 
@@ -218,6 +228,10 @@ dates. A change to `make_book.sh` rebuilds all piece copies; a change to
   be checked visually).
 
 ## Possible later work (not requested)
+
+- Scott's imprint (CrossThinking Press), his earlier books and an author
+  page are for a separate chat: see the Project note
+  `claude/crossthinking_press.md`.
 
 
 - Margin notes "-> p. N" for links inside the pieces (print only), if Scott

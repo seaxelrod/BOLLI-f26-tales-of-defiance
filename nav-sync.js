@@ -5,7 +5,7 @@
 const COURSE_VERSION = "v4"; 
 
 if (localStorage.getItem("course_version") !== COURSE_VERSION) {
-    localStorage.clear(); 
+    localStorage.removeItem('selectedCoursePage');  // only this script's own item: the site's storage is shared (e.g. GoatCounter's opt-out)
     localStorage.setItem("course_version", COURSE_VERSION);
 }
 

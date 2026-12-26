@@ -10,14 +10,14 @@ date: "Dec 20, 2026"
 
 ##  page count: 276 pages
 
-##  pricing: for amazon distribution, I didn't choose expanded distribution.
+##  pricing: expanded distribution is on.
 
 Amazon applies the royalty percenet to the list price, and then substracts the print cost
 
 
 | marketplace | list price | printing  cost | amzon royalty |
 
-- amazon.com:  print cost: $12.10, list price 25
+- amazon.com:  print cost: $12.10
 
 - list price $35.00
 - royalty if purchased from Amazon: 0.60 × 35.00 − 12.10 = 21.00 − 12.10 = $8.90
@@ -33,7 +33,7 @@ Amazon applies the royalty percenet to the list price, and then substracts the p
 ## Library of Congress Control Number (LCCN) : 2026973828
 
 - 20261220 submitting to libary of congresss PrePub Book Link page. See https://locexternal.servicenowservices.com/auth?id=my_requests
-- 20261211 12:08 am, receive the control number above 
+- 20261221 12:08 am, receive the control number above 
 
    - Please send a complimentary copy of the best edition of the book immediately upon publication to:
       Library of Congress   
@@ -102,38 +102,35 @@ In his career as a mathematical physicist, Scott Axelrod studied geometrical qua
 ## Description
 
 *For KDP's description box. It takes up to 4,000 characters; this is about
-1,700. Bold and italics can be set with the box's own formatting buttons.*
+1,600. Bold and italics can be set with the box's own formatting buttons.*
 
 How do we retain our humanity, individually and collectively, particularly in
 the face of forces that we perceive as systemic and destructive?
 
-In the fall of 2026, a group of lifelong learners at the Brandeis Osher
-Lifelong Learning Institute spent five weeks with that question and four
-stories of mind control and the people who defy it:
-
-- Fyodor Dostoevsky's *Notes from Underground*
-- George Orwell's *1984*
-- the Wachowskis' film *The Matrix*
-- Ken Liu's short story "The Perfect Match"
+That question runs through this source book from a five-week course at the
+Brandeis Osher Lifelong Learning Institute in the fall of 2026. The course
+followed four stories of mind control and the people who defy it: Fyodor
+Dostoevsky's *Notes from Underground*, George Orwell's *1984*, the Wachowskis'
+film *The Matrix*, and Ken Liu's short story "The Perfect Match."
 
 Read in order, the stories trace an arc from coercion to seduction to the
 algorithm: from an outsider sneering at the rational planners of his day, to
 Big Brother's boot, to a simulated world built to keep people docile, to an
-AI assistant that knows what you want before you do. Each story is read
-through one or two lenses: Human Outlier Analysis, Disciplinary Surveillance,
-Narrative Analysis, Analysis of Societal Control, False Needs, and
-Surveillance Capitalism.
+AI assistant that knows what you want before you do. Each is read through one
+or two lenses, including disciplinary surveillance (Foucault), false needs
+(Marcuse), and surveillance capitalism (Zuboff).
 
-This book collects the course as it was taught: the weekly homework pages and
-discussion questions, the class presentations, essays on each story and on
-the present day, imagined dialogues between the stories' characters and a
-group of fictional retired students, and the references gathered along the
-way. An introduction explains how the classes ran, and the table of contents
-marks which pieces were assigned, which were optional, and which were extras.
+The course materials appear in their original form: homework pages and
+discussion questions, class presentations, essays, references, and imagined
+dialogues among the stories' characters and fictional students. New to the
+book are a preface looking back on the course, an introduction that comments
+on the individual pieces, and an account of how AI was used. Many of the
+pieces were written with the help of an AI assistant, and say so in their
+author lines.
 
-The book is meant for readers who want to think about mind control and
-resistance through literature and film, and for anyone planning to lead a
-similar discussion course. 
+The book is for readers who want to think about mind control and resistance
+through literature and film, and for anyone planning to lead a similar
+discussion course.
 <!-- A list of the book's web links, by page, is at the end for readers of the printed copy. -->
 
 ## Keywords
